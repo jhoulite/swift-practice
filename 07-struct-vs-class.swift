@@ -28,7 +28,7 @@ print(msgA.text)
 print(msgB.text)
 
 let classMsgA = MessageClass(senderName: "u1", text: "早安")
-let classMsgB = classMsgA
+var classMsgB = classMsgA
 classMsgB.text = "晚安"
 
 print(classMsgA.text)
@@ -36,3 +36,8 @@ print(classMsgB.text)
 
 classMsgA.text = "午安"
 print(classMsgA.text)
+
+classMsgB = MessageClass(senderName: "us", text: "阿囉哈哈")
+classMsgB.text = "晚安"
+print(classMsgA.text)
+print(classMsgB.text)
