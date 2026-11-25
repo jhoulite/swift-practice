@@ -40,15 +40,23 @@ let allExpenses: [Expense] = [
     Expense(date: "2026-11-25", type: .food, amount: 350, noteText: "生日蛋糕"),
     Expense(date: "2026-11-25", type: .dailyGoods, amount: 199, noteText: "洗髮精"),
     Expense(date: "2026-11-25", type: .entertainment, amount: 1499, noteText: "時之笛NS2"),
-    Expense(date: "2026-11-25", type: .transport, amount: 45)
+    Expense(date: "2026-11-25", type: .transport, amount: 45),
+    Expense(date: "2026-11-25", type: .food, amount: 60, noteText: "五十嵐轉運茶")
 ]
 
 print(allExpenses.count)
-
-var foodTypeTotalAmount: Int = 0
-for singleExpense in allExpenses {
-    if singleExpense.type == .food {
-        foodTypeTotalAmount += singleExpense.amount
-    } else {}
+func calcCertainTypeTotalAmount(type: ExpenseType, expenses: [Expense]) -> Int {
+    var typeTotalAmount = 0
+    for element in expenses {
+        if element.type == type { typeTotalAmount += element.amount }
+    }
+    return typeTotalAmount
 }
-print(foodTypeTotalAmount)
+
+let foodTotalAmount = calcCertainTypeTotalAmount(type: .food, expenses: allExpenses)
+let transportTotalAmount = calcCertainTypeTotalAmount(type: .transport, expenses: allExpenses)
+let entertainmentTotalAmount = calcCertainTypeTotalAmount(type: .entertainment, expenses: allExpenses)
+
+print("餐飲總花費是：\(foodTotalAmount) 元")
+print("交通總花費是：\(transportTotalAmount) 元")
+print("娛樂總花費是：\(entertainmentTotalAmount) 元")
