@@ -10,7 +10,8 @@ struct Expense {
         return !noteText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
     var displayText: String {
-        hasNote ? noteText! : "沒有備註"
+        guard let noteText, hasNote else { return "沒有備註" }
+        return noteText
     }
     
     init(date: String, type: ExpenseType, amount: Int) {
