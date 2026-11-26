@@ -14,19 +14,6 @@ struct Expense {
         return noteText
     }
     
-    init(date: String, type: ExpenseType, amount: Int) {
-        self.date = date
-        self.type = type
-        self.amount = amount
-        self.noteText = nil
-    }
-    
-    init(date: String, type: ExpenseType, amount: Int, noteText: String?) {
-        self.date = date
-        self.type = type
-        self.amount = amount
-        self.noteText = noteText
-    }
 }
 
 enum ExpenseType: String {
@@ -44,6 +31,7 @@ let allExpenses: [Expense] = [
     Expense(date: "2026-11-25", type: .transport, amount: 45),
     Expense(date: "2026-11-25", type: .food, amount: 60, noteText: "五十嵐轉運茶")
 ]
+
 
 print(allExpenses.count)
 func calcCertainTypeTotalAmount(type: ExpenseType, expenses: [Expense]) -> Int {
