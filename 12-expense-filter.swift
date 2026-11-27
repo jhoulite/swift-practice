@@ -36,4 +36,9 @@ let expensiveExpenses = allExpenses.filter { expense in
     expense.amount >= 100
 }
 
+let listedExpensiveExpenses = allExpenses.filter{(expense: Expense) -> Bool in
+    return expense.amount >= 100
+}
+
 print(expensiveExpenses.count)
+print("大於 100 元的消費總共有：\(listedExpensiveExpenses.count) 筆，分別是：\(listedExpensiveExpenses)")
