@@ -40,5 +40,14 @@ let listedExpensiveExpenses = allExpenses.filter{(expense: Expense) -> Bool in
     return expense.amount >= 100
 }
 
+var filteredExpenses = allExpenses.filter({ (singleExpense: Expense) -> Bool in
+    return singleExpense.amount >= 100 })
+filteredExpenses = allExpenses.filter(){ singleExpense in singleExpense.amount >= 100 }
+filteredExpenses = allExpenses.filter{ singleExpense in singleExpense.amount >= 100 }
+
+//  line 43 - 46 是完整的 closure 到簡寫為 trailing closure 的過程
+
+print(filteredExpenses.count)
+
 print(expensiveExpenses.count)
 print("大於 100 元的消費總共有：\(listedExpensiveExpenses.count) 筆，分別是：\(listedExpensiveExpenses)")
