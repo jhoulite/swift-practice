@@ -58,3 +58,10 @@ print("大於 100 元的消費總共有：\(listedExpensiveExpenses.count) 筆�
 let filteredNoNoteFoodExpenses = allExpenses.filter{ $0.type == .food && !$0.hasNote}
 print(filteredNoNoteFoodExpenses)
 print(filteredNoNoteFoodExpenses.count)
+
+let amountOfExpenses = allExpenses.map{ $0.amount }
+
+print(amountOfExpenses)
+
+let amountAndTypeOfExpenses = allExpenses.map{ "\($0.type.rawValue) \($0.amount) 元" }
+print(amountAndTypeOfExpenses)
