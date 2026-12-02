@@ -30,6 +30,7 @@ let allExpenses: [Expense] = [
     Expense(date: "2026-11-25", type: .entertainment, amount: 1499, noteText: "時之笛NS2"),
     Expense(date: "2026-11-25", type: .transport, amount: 45),
     Expense(date: "2026-11-25", type: .food, amount: 60, noteText: "五十嵐轉運茶"),
+    Expense(date: "2026-12-01", type: .food, amount: 50, noteText: "熊比登豬腳"),
     Expense(date: "2026-12-01", type: .food, amount: 70)
 ]
 
@@ -41,16 +42,15 @@ let listedExpensiveExpenses = allExpenses.filter{(expense: Expense) -> Bool in
     return expense.amount >= 100
 }
 
+// 此段是完整 closure 到簡寫為 trailing closure 的過程
 var filteredExpenses = allExpenses.filter({ (singleExpense: Expense) -> Bool in
     return singleExpense.amount >= 100 })
 filteredExpenses = allExpenses.filter(){ singleExpense in singleExpense.amount >= 100 }
 filteredExpenses = allExpenses.filter{ singleExpense in singleExpense.amount >= 100 }
 filteredExpenses = allExpenses.filter{ $0.amount >= 100 }
 
-//  line 43 - 47 是完整的 closure 到簡寫為 trailing closure 的過程
 
 print(filteredExpenses.count)
-
 print(expensiveExpenses.count)
 print("大於 100 元的消費總共有：\(listedExpensiveExpenses.count) 筆，分別是：\(listedExpensiveExpenses)")
 
@@ -65,3 +65,15 @@ print(amountOfExpenses)
 
 let amountAndTypeOfExpenses = allExpenses.map{ "\($0.type.rawValue) \($0.amount) 元" }
 print(amountAndTypeOfExpenses)
+
+// Use sorted to sort expenses by amount
+let sortedByAmount = allExpenses.sorted(by: { $0.amount < $1.amount })
+
+let sortedByAmountMap = sortedByAmount.map { "\($0.amount) 元 備註：\($0.displayText)" }
+print(sortedByAmountMap)
+
+// 會違反 sorted 本身的特性（stable sort: 一樣大的元素，保留原本的順序），金額相等時會有兩個 true，但一樣大時應回 false
+// 結果產生矛盾，排序的結果會非預期或不可靠，請注意使用沒有 ! 的判斷式來做排序判斷
+let anotherSortedByAmount = allExpenses.sorted(by: { !($0.amount > $1.amount) })
+let anotherSortedByAmountMap = anotherSortedByAmount.map { "\($0.amount) 元 備註：\($0.displayText)" }
+print(anotherSortedByAmountMap)
