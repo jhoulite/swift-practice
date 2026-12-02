@@ -29,7 +29,8 @@ let allExpenses: [Expense] = [
     Expense(date: "2026-11-25", type: .dailyGoods, amount: 199, noteText: "洗髮精"),
     Expense(date: "2026-11-25", type: .entertainment, amount: 1499, noteText: "時之笛NS2"),
     Expense(date: "2026-11-25", type: .transport, amount: 45),
-    Expense(date: "2026-11-25", type: .food, amount: 60, noteText: "五十嵐轉運茶")
+    Expense(date: "2026-11-25", type: .food, amount: 60, noteText: "五十嵐轉運茶"),
+    Expense(date: "2026-12-01", type: .food, amount: 70)
 ]
 
 let expensiveExpenses = allExpenses.filter { expense in
@@ -44,10 +45,16 @@ var filteredExpenses = allExpenses.filter({ (singleExpense: Expense) -> Bool in
     return singleExpense.amount >= 100 })
 filteredExpenses = allExpenses.filter(){ singleExpense in singleExpense.amount >= 100 }
 filteredExpenses = allExpenses.filter{ singleExpense in singleExpense.amount >= 100 }
+filteredExpenses = allExpenses.filter{ $0.amount >= 100 }
 
-//  line 43 - 46 是完整的 closure 到簡寫為 trailing closure 的過程
+//  line 43 - 47 是完整的 closure 到簡寫為 trailing closure 的過程
 
 print(filteredExpenses.count)
 
 print(expensiveExpenses.count)
 print("大於 100 元的消費總共有：\(listedExpensiveExpenses.count) 筆，分別是：\(listedExpensiveExpenses)")
+
+
+let filteredNoNoteFoodExpenses = allExpenses.filter{ $0.type == .food && !$0.hasNote}
+print(filteredNoNoteFoodExpenses)
+print(filteredNoNoteFoodExpenses.count)
