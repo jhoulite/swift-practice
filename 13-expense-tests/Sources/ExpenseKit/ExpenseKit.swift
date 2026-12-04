@@ -15,7 +15,7 @@ struct Expense: Equatable {
     
     private var trimmedNoteText: String {
         guard let noteText else { return "" }
-        return noteText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return noteText.trimmed
     }
 }
 
@@ -24,4 +24,11 @@ enum ExpenseType: String {
     case transport = "交通"
     case entertainment = "娛樂"
     case dailyGoods = "日用品"
+}
+
+
+
+extension String {
+    /// 修剪首尾空白字元
+    var trimmed: String { return self.trimmingCharacters(in: .whitespacesAndNewlines) }
 }
