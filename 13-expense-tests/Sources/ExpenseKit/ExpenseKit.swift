@@ -6,12 +6,16 @@ struct Expense {
     var amount: Int
     var noteText: String?
     var hasNote: Bool {
-        guard let noteText else { return false }
-        return !noteText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return !trimmedNoteText.isEmpty
     }
     var displayText: String {
-        guard let noteText, hasNote else { return "沒有備註" }
-        return noteText
+        if !hasNote { return "沒有備註" }
+        return trimmedNoteText
+    }
+    
+    private var trimmedNoteText: String {
+        guard let noteText else { return "" }
+        return noteText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
 
