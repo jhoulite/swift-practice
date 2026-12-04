@@ -1,6 +1,6 @@
 import Foundation
 
-struct Expense {
+struct Expense: Equatable {
     var date: String
     var type: ExpenseType
     var amount: Int
