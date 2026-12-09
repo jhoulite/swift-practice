@@ -78,3 +78,21 @@ func testForAmountBelowLowerBoundary() throws {
 func testForAmountOverUpperBoundary() throws {
     #expect(throws: ExpenseError.amountTooLarge) { try Expense(date: "1900-01-01", type: .food, amount: 1000000, noteText: nil) }
 }
+
+
+// Test trimmed computed property in String type, cases: pure whitespace, with newline
+@Test("⚙️ 測試 String 中的 trimmed：當字串為 \" \" 時，會回傳結果為\"\" ")
+func testStringWithWhiteSpace() {
+    let testString = " "
+    let trimmedResult = testString.trimmed
+    
+    #expect(trimmedResult == "")
+}
+
+@Test("⚙️ 測試 String 中的 trimmed：當字串為\"乾麵\\n\"時，會回傳結果為\"乾麵\" ")
+func testStringWithNewline() {
+    let testString = "乾麵\n"
+    let trimmedResult = testString.trimmed
+    
+    #expect(trimmedResult == "乾麵")
+}
